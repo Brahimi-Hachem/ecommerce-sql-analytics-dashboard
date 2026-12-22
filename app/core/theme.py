@@ -166,6 +166,11 @@ table.tbl tr:hover td {{ background: #F5F8FC; }}
   [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {{
     width: 100% !important; flex: 1 1 auto !important; min-width: 100% !important; }}
 }}
+/* Phones: keep the logo and sidebar button clear of the page header. */
+@media (max-width: 640px) {{
+  [data-testid="stHeader"] {{ background: {BG}; }}
+  .block-container {{ padding-top: 3.8rem; }}
+}}
 </style>
 """
 

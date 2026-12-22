@@ -86,7 +86,7 @@ def country_lookup() -> pd.DataFrame:
     return _q("SELECT country_key, country_name AS country FROM dim_country ORDER BY country")
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=128)
 def country_keys(names: tuple[str, ...]) -> tuple[int, ...]:
     if not names:
         return ()
@@ -94,7 +94,7 @@ def country_keys(names: tuple[str, ...]) -> tuple[int, ...]:
     return tuple(int(k) for k in df.loc[df.country.isin(names), "country_key"])
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=512)
 def totals(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> dict:
     w, p = _where(start, end, keys)
     df = _q(
@@ -118,7 +118,7 @@ def totals(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> dict:
     return {k: (v.item() if hasattr(v, "item") else v) for k, v in df.iloc[0].items()}
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=32)
 def customer_orders(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFrame:
     """Orders per known customer in the window (non-cancelled invoices)."""
     w, p = _where(start, end, keys)
@@ -133,7 +133,7 @@ def customer_orders(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.D
     )
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=32)
 def products(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFrame:
     """Per product in the window, sorted by net revenue. Pareto columns follow q02."""
     w, p = _where(start, end, keys)
@@ -171,7 +171,7 @@ def products(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFram
     return df
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=128)
 def product_monthly(product_key: int, start: dt.date, end: dt.date,
                     keys: tuple[int, ...]) -> pd.DataFrame:
     w, p = _where(start, end, keys)
@@ -187,7 +187,7 @@ def product_monthly(product_key: int, start: dt.date, end: dt.date,
     )
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=32)
 def monthly(keys: tuple[int, ...]) -> pd.DataFrame:
     """Full history by month for the country selection. Date filter is applied by the caller."""
     lo, hi = bounds()
@@ -218,7 +218,7 @@ def monthly(keys: tuple[int, ...]) -> pd.DataFrame:
     return df
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=64)
 def weekday_hour(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFrame:
     w, p = _where(start, end, keys)
     return _q(
@@ -235,7 +235,7 @@ def weekday_hour(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.Data
     )
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=64)
 def countries(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFrame:
     w, p = _where(start, end, keys)
     df = _q(
@@ -264,7 +264,7 @@ def countries(start: dt.date, end: dt.date, keys: tuple[int, ...]) -> pd.DataFra
     return df.sort_values("net_revenue", ascending=False).reset_index(drop=True)
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=32)
 def cohorts(keys: tuple[int, ...]) -> pd.DataFrame:
     """Q4 logic on full history. With a country selection, only customers whose main country
     is selected are kept; their cohort month is unchanged (cohorts are never rebuilt)."""

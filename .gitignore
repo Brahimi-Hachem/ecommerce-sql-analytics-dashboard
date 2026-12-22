@@ -13,3 +13,10 @@ mlruns/
 data/*
 !data/.gitkeep
 !data/README.md
+# Parquet files the deployed dashboard reads (CC BY 4.0, see data/README.md)
+!data/exports/
+data/exports/*
+!data/exports/fact_sales.parquet
+!data/exports/dim_country.parquet
+!data/exports/dim_product.parquet
+!data/exports/dim_customer.parquet

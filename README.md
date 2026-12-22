@@ -128,7 +128,9 @@ Excluded lines stay in a `stg_sales_excluded` table, so revenue still reconciles
 **Reproducible RFM segments.** Many customers share the same purchase frequency, and `NTILE` splits tied rows in no guaranteed order, so segment counts could change between runs of the same query. Every `NTILE` ordering now ends with `customer_key`. A test runs the query twice and compares both results with the committed CSV.
 
 ## How to run
-Requires Python 3.12. The build downloads the dataset (about 45 MB) from UCI.
+Requires Python 3.12. The Parquet files the dashboard reads are committed, so the app runs without
+a build: `pip install -r requirements.txt`, then `streamlit run app/main.py`. To rebuild from the
+source, the build downloads the dataset (about 45 MB) from UCI.
 
 Windows (PowerShell):
 ```powershell
@@ -148,8 +150,8 @@ streamlit run app/main.py
 ```
 
 ## Tests
-- **Without data** (what CI runs): cleaning rules, star-schema row counts, orphan keys and reconciliation on a small synthetic workbook.
-- **After the build:** the same checks on the full warehouse, dashboard KPIs against the SQL results, and Streamlit `AppTest` runs of the pages. These are skipped when the data is absent, so a green CI badge does not cover them.
+- **What CI runs:** cleaning rules, star-schema row counts, orphan keys and reconciliation on a small synthetic workbook; and, on the committed Parquet files, dashboard KPIs against the SQL results and Streamlit `AppTest` runs of the pages.
+- **Only after the build:** the checks that open `data/warehouse.duckdb` (integrity on the full warehouse, RFM reproducibility, one December comparison). CI skips them, so a green badge does not cover them.
 
 ## Project structure
 ```
@@ -159,8 +161,9 @@ sql/ddl, sql/transform         star schema and loads
 sql/checks, sql/queries        integrity checks and the five questions
 tests/                         pytest
 outputs/                       result CSVs and data-quality report (committed)
-data/                          downloaded and generated data (git-ignored)
+data/                          downloaded and generated data (git-ignored, except four Parquet files)
 figures/                       dashboard screenshots
+requirements.txt               pinned packages of the dashboard
 ```
 
 ## Limits
@@ -175,10 +178,11 @@ figures/                       dashboard screenshots
 ## Next steps
 - Run the pipeline in CI on a fixed sample and compare the five result files.
 - Give tied customers the same RFM score and compare the segments.
-- Pin dependency versions.
 
 ## Licence and attribution
 - Code: MIT (see [LICENSE](LICENSE)).
-- Data: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) by Daqing Chen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The data is not included in this repo; the script downloads it. See [data/README.md](data/README.md).
+- Data: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) by Daqing Chen, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). DOI [10.24432/C5CG6D](https://doi.org/10.24432/C5CG6D).
+- Four Parquet files derived from it are in `data/exports/`. Changes made: cleaned, some lines excluded (see Data quality decisions), remodelled as a star schema and saved as Parquet. No endorsement by the creator or UCI is implied.
+- The data, including these files and the result files in `outputs/`, is under CC BY 4.0, not MIT. See [data/README.md](data/README.md).
 
 Built with AI assistance; design, review and final decisions by Hachem Brahimi.

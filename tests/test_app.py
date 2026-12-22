@@ -33,6 +33,9 @@ from core.filters import last_12_months  # noqa: E402
 
 LO, HI = dt.date(2009, 12, 1), dt.date(2011, 12, 9)
 
+# data/warehouse.duckdb is not committed (the Parquet exports are).
+needs_db = pytest.mark.skipif(not DEFAULT_DB.exists(), reason="needs data/warehouse.duckdb")
+
 
 @pytest.fixture(scope="module")
 def full():
@@ -70,6 +73,12 @@ def test_partial_december_is_compared_like_for_like_only():
     assert dec.year_month == "2011-12"
     assert dec.mom_pct is None or pd.isna(dec.mom_pct)
     assert dec.yoy_basis.startswith("1-9 Dec 2010")
+    assert dec.yoy_pct > 0  # the q01 CSV shows -41.95% because it uses the full Dec 2010
+
+
+@needs_db
+def test_partial_december_yoy_matches_the_warehouse():
+    dec = metrics.growth_table(data.monthly(()), HI, ()).iloc[-1]
     con = duckdb.connect(str(DEFAULT_DB), read_only=True)
     try:
         cur, prev = con.execute("""
@@ -84,7 +93,6 @@ def test_partial_december_is_compared_like_for_like_only():
         con.close()
     expected = 100 * (float(cur) - float(prev)) / abs(float(prev))
     assert dec.yoy_pct == pytest.approx(expected, rel=1e-9)
-    assert dec.yoy_pct > 0  # the q01 CSV shows -41.95% because it uses the full Dec 2010
 
 
 def test_q02_products_match_csv():
@@ -96,7 +104,8 @@ def test_q02_products_match_csv():
     assert pos.net_revenue.round(2).tolist() == pytest.approx(q02.net_revenue.tolist(), abs=0.005)
 
 
-def test_q03_rfm_csv_is_reproducible_and_used_by_app():
+@needs_db
+def test_q03_rfm_csv_is_reproducible():
     con = duckdb.connect(str(DEFAULT_DB), read_only=True)
     try:
         sql = (ROOT / "sql" / "queries" / "q03_rfm_segments.sql").read_text(encoding="utf-8")
@@ -108,6 +117,9 @@ def test_q03_rfm_csv_is_reproducible_and_used_by_app():
     # The tie-breaker makes the quintiles deterministic: two runs and the CSV agree.
     pd.testing.assert_frame_equal(first, second)
     pd.testing.assert_frame_equal(first, saved, check_dtype=False)
+
+
+def test_q03_rfm_csv_is_used_by_app():
     rf = data.rfm()
     assert len(rf) == 5_832
     counts = rf.segment.value_counts()
