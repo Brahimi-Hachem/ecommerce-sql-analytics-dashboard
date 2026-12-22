@@ -16,7 +16,7 @@ Full history, 1 Dec 2009 to 9 Dec 2011. Money is in the source currency, which t
 
 - **Net revenue is 18.96M** over 39,513 orders. The best month is Nov 2011 (1.43M), 2.3% above Nov 2010.
 - **22% of products make 80% of revenue** (1,038 of the 4,688 with positive net revenue).
-- **A quarter of customers bring 70% of scored revenue.** The RFM "Champions" segment is 1,456 of 5,832 scored customers.
+- **The RFM "Champions" segment brings 70% of scored revenue.** It is 1,456 of 5,832 scored customers, a quarter.
 - **23.0% of a monthly cohort buys again the next month** (weighted by cohort size).
 - **The United Kingdom is 85.5% of net revenue.** High revenue per customer elsewhere rests on very few customers (Netherlands 22, EIRE 3).
 
