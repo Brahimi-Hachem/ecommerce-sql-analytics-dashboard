@@ -187,4 +187,4 @@ requirements.txt               pinned packages of the dashboard
 - Four Parquet files derived from it are in `data/exports/`. Changes made: cleaned, some lines excluded (see Data quality decisions), remodelled as a star schema and saved as Parquet. No endorsement by the creator or UCI is implied.
 - The data, including these files and the result files in `outputs/`, is under CC BY 4.0, not MIT. See [data/README.md](data/README.md).
 
-Built with AI assistance; design, review and final decisions by Hachem Brahimi.
+
