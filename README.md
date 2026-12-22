@@ -4,6 +4,8 @@
 
 About one million online retail transaction lines, cleaned, modelled as a DuckDB star schema, analysed in SQL and explored in a seven-page Streamlit dashboard. A personal practice project on public data.
 
+**[Open the live dashboard](https://hachem-retail-analytics.streamlit.app)** (free hosting: if it is asleep, click "Yes, get this app back up!" and wait for it to start)
+
 ![Executive overview page of the dashboard](figures/01-executive-overview.png)
 
 ## Why I built this
