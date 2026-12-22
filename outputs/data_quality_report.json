@@ -1,0 +1,39 @@
+{
+  "sheet_rows": {
+    "Year 2009-2010": 525461,
+    "Year 2010-2011": 541910
+  },
+  "overlap_rows_removed": 22523,
+  "exact_repeats_within_sheets_kept": 12133,
+  "source_rows": 1044848,
+  "source_revenue": 18909762.1,
+  "kept_rows": 1032905,
+  "kept_revenue": 18963099.03,
+  "excluded_rows": 11943,
+  "excluded_revenue": -53336.93,
+  "excluded_by_reason": {
+    "non_product_code": {
+      "rows": 5992,
+      "revenue": -70366.53
+    },
+    "non_positive_price": {
+      "rows": 5938,
+      "revenue": 0.0
+    },
+    "quantity_outlier": {
+      "rows": 13,
+      "revenue": 17029.6
+    }
+  },
+  "return_rows_kept": 17971,
+  "return_revenue_kept": -474003.14,
+  "cancellation_invoice_rows_kept": 17971,
+  "missing_customer_rows_kept": 227090,
+  "missing_customer_revenue_kept": 2568212.05,
+  "distinct_invoices_kept": 46916,
+  "distinct_customers_kept": 5875,
+  "distinct_products_kept": 4720,
+  "distinct_countries_kept": 43,
+  "invoice_date_min": "2009-12-01 07:45:00",
+  "invoice_date_max": "2011-12-09 12:50:00"
+}

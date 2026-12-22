@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="34" viewBox="0 0 190 34">
+<rect width="34" height="34" rx="9" fill="#1F4E79" stroke="#56B4E9" stroke-width="1"/>
+<rect x="7" y="19" width="5" height="8" rx="1" fill="#56B4E9"/><rect x="14.5" y="13" width="5" height="14" rx="1" fill="#FFFFFF"/><rect x="22" y="7" width="5" height="20" rx="1" fill="#E69F00"/>
+<text x="44" y="15" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Retail Analytics</text>
+<text x="44" y="29" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#B6CBE0">Online Retail II, 2009-2011</text>
+</svg>

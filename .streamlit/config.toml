@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#1F4E79"
+backgroundColor = "#F3F5F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1F2937"
+borderColor = "#E2E6EB"
+baseRadius = "10px"
+font = "'Segoe UI', system-ui, -apple-system, Helvetica, Arial, sans-serif"
+
+[theme.sidebar]
+primaryColor = "#56B4E9"
+backgroundColor = "#102A43"
+secondaryBackgroundColor = "#1B3A57"
+textColor = "#F0F4F8"
+borderColor = "#3A5A78"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[global]
+# Filters are filled from a stored value on purpose (app/core/filters.py).
+disableWidgetStateDuplicationWarning = true
